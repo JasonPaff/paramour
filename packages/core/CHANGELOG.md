@@ -1,5 +1,11 @@
 # paramour
 
+## 1.0.0-rc.4
+
+### Patch Changes
+
+- [#88](https://github.com/JasonPaff/paramour/pull/88) [`b359ce4`](https://github.com/JasonPaff/paramour/commit/b359ce41fad493b5a944ea03624d50f3dd1b53b8) Thanks [@JasonPaff](https://github.com/JasonPaff)! - `formatCodecDescription` now quotes a default whose wire form is empty or starts or ends with whitespace. `paramour list` used to print an empty-string default as `(default: )` and now prints `(default: "")`. The devtools panel shows `=""`.
+
 ## 1.0.0-rc.3
 
 ## 1.0.0-rc.2
