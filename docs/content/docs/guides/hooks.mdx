@@ -49,6 +49,10 @@ The `status === "error"` guard is the pattern to copy: a user can put
 anything in the address bar, and a hand-mangled URL should render a fallback,
 not crash the tree. After the guard, `search.data` is fully narrowed.
 
+With [Cache Components](/docs/guides/defining-routes#cache-components) on, a
+component that calls one of these hooks has to render inside `<Suspense>`. A
+`loading.tsx` next to the page covers every component the page renders.
+
 ### The `OrThrow` variants
 
 `useRouteParamsOrThrow` / `useSearchOrThrow` return the decoded value

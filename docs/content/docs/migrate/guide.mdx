@@ -229,6 +229,10 @@ members are promise-only, exactly what the generated `.next/types` check
 requires); Next's own generated `PageProps<"/product/[productID]">` also
 works if you prefer it — either flows into `safeParse` unchanged.
 
+If the project has Cache Components on, the page needs a
+[`loading.tsx`](/docs/guides/defining-routes#cache-components) or its own
+`<Suspense>` around the code that reads the URL.
+
 ## Step 6: Decide the URL story for this route
 
 `next-typesafe-url` wrote scalar search params conventionally and

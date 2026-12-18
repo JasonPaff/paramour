@@ -87,6 +87,8 @@ Raw code silently tolerated malformed URLs; `route.parse` THROWS `ParamsDecodeEr
 - `safeParse` and branch on the result: `if (result.status === "error") notFound();` (or render a fallback), or
 - keep `parse` but add `.catch()` on the keys that used to be silently coerced.
 
+If `next.config` has `cacheComponents: true`, keep each URL read inside the `<Suspense>` or `loading.tsx` that already covers it. The parse methods and hooks follow the same rule as raw `params`/`searchParams`.
+
 ### Client components in the route
 
 Replace `useParams()` / `useSearchParams()` reads with the typed hooks:

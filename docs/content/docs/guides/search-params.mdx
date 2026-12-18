@@ -40,7 +40,9 @@ Choosing a modifier is choosing what "absent" and "malformed" mean per key:
 ## Reading in a server component
 
 `safeParse` (or `parseSearch` if you don't need params) — render the error
-arm rather than crashing on a hand-edited URL:
+arm rather than crashing on a hand-edited URL. In a project with Cache
+Components on, add a [`loading.tsx`](/docs/guides/defining-routes#cache-components)
+next to the page:
 
 ```tsx twoslash title="app/products/page.tsx"
 // @filename: app/products/route.def.ts

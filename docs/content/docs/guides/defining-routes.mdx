@@ -158,6 +158,38 @@ export async function generateMetadata(props: RouteProps): Promise<Metadata> {
 Parsing and metadata see identical decoding — there is one definition of
 what `/product/42` means.
 
+### Cache Components
+
+With Next's `cacheComponents` option on, which is the default in new
+`create-next-app` projects, `next build` fails when a page reads `params` or
+`searchParams` outside `<Suspense>`. That is Next's rule for every page, and
+it covers the parse methods and the [App Router hooks](/docs/guides/hooks).
+
+Add a `loading.tsx` next to the page. Next uses it to wrap the page in
+`<Suspense>`, so the examples in this guide work unchanged:
+
+```tsx twoslash title="app/product/[id]/loading.tsx"
+export default function Loading() {
+  return <p>Loading…</p>;
+}
+```
+
+`loading.tsx` doesn't cover the layout in the same folder. Wrap a component
+that reads the URL from a layout in its own `<Suspense>`. To render more of
+the page right away, do the same inside the page, around only the part that
+reads the URL.
+
+A route that lists its params in `generateStaticParams` and reads only
+`parseParams` doesn't need either one.
+
+<Callout title="A bad URL returns HTTP 200 once the page streams">
+  With Cache Components on, or with a `loading.tsx`, Next sends the status
+  before your page runs. `notFound()` still renders your 404 page and tells
+  search engines not to index it, but the response status is 200. If you need
+  a real 404 status, check the URL in
+  [`proxy.ts`](https://nextjs.org/docs/app/api-reference/file-conventions/proxy).
+</Callout>
+
 ## Pages Router
 
 `definePagesRoute` declares routes for `pages/` with the same config shape;
