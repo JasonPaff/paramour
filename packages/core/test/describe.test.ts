@@ -334,6 +334,23 @@ describe("formatCodecDescription", () => {
     );
   });
 
+  it("quotes a default whose wire form would be invisible", () => {
+    const withDefault = (value: string) =>
+      describeCodec(p.string().default(value));
+    expect(formatCodecDescription(withDefault(""), "compact")).toBe(
+      'string =""',
+    );
+    expect(formatCodecDescription(withDefault(""), "verbose")).toBe(
+      'string (default: "")',
+    );
+    expect(formatCodecDescription(withDefault(" a "), "verbose")).toBe(
+      'string (default: " a ")',
+    );
+    expect(formatCodecDescription(withDefault("a b"), "verbose")).toBe(
+      "string (default: a b)",
+    );
+  });
+
   it("a forced arity-many description keeps a non-array kind's wrapper", () => {
     // `paramour list` renders catch-all params by spreading arity "many"
     // onto the per-segment description (render.ts formatParam); a csv

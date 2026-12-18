@@ -189,7 +189,7 @@ export function formatCodecDescription(
     if (description.defaultValue !== undefined) {
       label +=
         description.defaultValue.kind === "value"
-          ? ` =${description.defaultValue.wire}`
+          ? ` =${visibleWire(description.defaultValue.wire)}`
           : " =ƒ()";
     }
     if (description.caught) label += " catch";
@@ -200,7 +200,7 @@ export function formatCodecDescription(
   if (description.defaultValue !== undefined) {
     notes.push(
       description.defaultValue.kind === "value"
-        ? `(default: ${description.defaultValue.wire})`
+        ? `(default: ${visibleWire(description.defaultValue.wire)})`
         : "(default: factory)",
     );
   }
@@ -233,4 +233,12 @@ function describeSearch(slot: SearchSlot): SearchDescription {
   const keys: Record<string, CodecDescription> = {};
   for (const [key, codec] of entries) keys[key] = describeCodec(codec);
   return { keys, kind: "codecs" };
+}
+
+/**
+ * A default's wire form as label text. Bare, an empty wire would vanish
+ * (`(default: )`) and edge whitespace would be invisible, so those are quoted.
+ */
+function visibleWire(wire: string): string {
+  return wire === "" || wire !== wire.trim() ? JSON.stringify(wire) : wire;
 }
