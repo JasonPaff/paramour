@@ -7,10 +7,9 @@ import {
 } from "./app/products/route.def";
 
 // Canonicalization in the routing layer: decode the incoming query, re-encode
-// it, and 308 when the bytes differ. Explicit serialization means every
+// it, and 308 when the pairs differ. Explicit serialization means every
 // decoded state has exactly ONE wire form — ?page=1&sort=name collapses to
-// bare /products (defaults elide), and a hand-typed ?q=usb+c becomes
-// ?q=usb%20c (spaces are %20, never +). The filter page always emits canonical
+// bare /products (defaults elide). The filter page always emits canonical
 // URLs itself (it builds them with href()), so this only ever fires on inbound
 // links and hand-edited URLs — never in the client-nav hot path.
 const declaredKeys = new Set(Object.keys(productsListSearch));
@@ -34,14 +33,21 @@ export function proxy(request: NextRequest) {
     ...encodeSearch(productsListSearch, decoded.data),
     ...[...nextUrl.searchParams].filter(([key]) => !declaredKeys.has(key)),
   ];
-  const canonical = nextUrl.pathname + buildSearchString(pairs);
-  if (nextUrl.pathname + nextUrl.search === canonical) {
+
+  // Compare pairs, not bytes. Next re-encodes the query before a proxy sees it
+  // (a space always arrives as +, never %20), so a byte comparison against
+  // buildSearchString's output would redirect ?q=usb%20c to itself forever.
+  // It also means a proxy can't tell ?q=usb+c from ?q=usb%20c; both pass.
+  if (
+    nextUrl.searchParams.toString() === new URLSearchParams(pairs).toString()
+  ) {
     return NextResponse.next();
   }
 
-  // Loop-safe by construction: decode→encode is idempotent (the wire spec's
-  // round-trip guarantee), so the canonical URL re-canonicalizes to itself.
+  // Loop-safe: decode→encode is idempotent (the wire spec's round-trip
+  // guarantee), so the canonical pairs re-canonicalize to themselves.
   // 308 = permanent, same status the /search legacy redirects use.
+  const canonical = nextUrl.pathname + buildSearchString(pairs);
   return NextResponse.redirect(new URL(canonical, request.url), 308);
 }
 
