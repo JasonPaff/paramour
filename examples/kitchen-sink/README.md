@@ -76,14 +76,16 @@ Three surfaces a real app hits daily, none of them a page:
 
 - **Proxy (middleware)** — `proxy.ts` canonicalizes `/products` URLs in the
   routing layer: decode, re-encode with `encodeSearch`/`buildSearchString`,
-  and 308 when the bytes differ. Keys the config doesn't declare (`utm_*`,
+  and 308 when the pairs differ. Keys the config doesn't declare (`utm_*`,
   Next's own `_rsc`) pass through untouched. Try these in the URL bar (308s —
   use a private window):
   - `/products?page=1&sort=name` → `/products` (default elision, enforced at
     the edge)
-  - `/products?q=usb+c` → `/products?q=usb%20c` (spaces are `%20`, never `+`)
   - `/products?sort=price&q=cable` → `/products?q=cable&sort=price` (one
     canonical key order)
+
+  `?q=usb+c` is not redirected: Next re-encodes the query before a proxy sees
+  it, so `+` and `%20` look the same there.
 
 ## Running it
 

@@ -125,6 +125,9 @@ formatCodecDescription(sort, "verbose");
 - **`"verbose"`** — parenthesized annotations in fixed order (presence,
   default, catch): `enum(asc, desc) (optional) (default: asc) (catch)`.
 
+A default whose wire form is empty, or starts or ends with whitespace, is
+quoted in both styles: `string =""`, `string (default: "")`.
+
 Composite labels wrap or pluralize: a one-key list wraps its element
 (`csv<integer>`), while a repeated-key list *is* its element, pluralized
 (`integer[]`) — the `"array"` kind never appears in a label, the `[]`
