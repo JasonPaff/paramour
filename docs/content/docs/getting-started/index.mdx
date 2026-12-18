@@ -156,6 +156,19 @@ export default async function ProductPage(props: RouteProps) {
 }
 ```
 
+Add a `loading.tsx` next to the page:
+
+```tsx twoslash title="app/product/[id]/loading.tsx"
+export default function Loading() {
+  return <p>Loading…</p>;
+}
+```
+
+New Next.js apps turn on Cache Components, which requires a page to read its
+URL inside `<Suspense>`. `loading.tsx` wraps the page in one. Without it,
+`next build` fails on this route. The [defining-routes
+guide](/docs/guides/defining-routes#cache-components) has the details.
+
 Visit `/product/42` and `params.id` is the number `42` — not the string
 `"42"`. Visit `/product/abc` and `parse` throws a structured error before your
 component logic runs, which your nearest `error.tsx` boundary catches. Prefer

@@ -76,6 +76,8 @@ Rules:
 
 App Router (async, props-based): `route.parse(props)`, `route.parseParams(props)`, `route.parseSearch(props)` — throw `ParamsDecodeError`/`SearchDecodeError` on malformed URLs (params decode first) — plus `safeParse`/`safeParseParams`/`safeParseSearch` returning `SafeResult` (`status: "success" | "error"`). Annotate page props as `RouteProps` (or `ParamsProps`/`SearchProps` for layouts/halves) from `paramour`; `generateMetadata` takes the same props.
 
+With `cacheComponents: true` in `next.config` (the default in new Next.js projects), anything that reads the URL — these methods and the App Router hooks — must render inside `<Suspense>`, or `next build` fails. Add a `loading.tsx` next to the page; it wraps the page, but not the layout in the same folder, so wrap layout components that read the URL in their own `<Suspense>`. Exception: `parseParams` in a route whose params come from `generateStaticParams`. Once a page streams this way, `notFound()` still renders the 404 page, but the HTTP status is 200.
+
 Pages Router (sync, context-based): `route.parseContext(ctx)` / `route.safeParseContext(ctx)` with a `getServerSideProps` or `getInitialProps` context (`{ params?, query }`). NOT `getStaticProps` (no query string) — decode `ctx.params` with `safeDecodeParams(route, ctx.params ?? {})` there.
 
 Standalone sync decoders (middleware, route handlers, anywhere holding a source): `decodeParams`/`decodeSearch` (throwing) and `safeDecodeParams`/`safeDecodeSearch` (SafeResult), all from `paramour`.

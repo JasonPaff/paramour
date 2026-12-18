@@ -1,11 +1,11 @@
 {
   "files": {
     "SKILL.md": "sha256:2a758a8980436fe35c044985bf6db03f81b54abbdda3ff92f303046c3eab3796",
-    "references/authoring.md": "sha256:7f08e880a6401f0700ebc2371b2943d1fe182e24d83d53da27fa6f9a01e3ab59",
-    "references/migration.md": "sha256:5e8761ba422020fa0764e33bbe723aa175f53384cc3df3eb045d4fd2be6c915f",
+    "references/authoring.md": "sha256:d0dd0c7e86057693ca57b0c0eeb9bc0155a0d688921988dd3c608b585f5a3db1",
+    "references/migration.md": "sha256:648dadebe487d0d545b8f629fa655cda109aeeee7dd3d6ecfd8b9ddf02ff1c22",
     "references/reference.md": "sha256:8dc5ef4ecdc3e469b15233d9b87780d3e03ae3b97f080f55ff71ea573f413d71",
-    "references/setup.md": "sha256:df3134acb5fc88099ab7d9e0dc701a8737102472ced697b884fefdb936336652"
+    "references/setup.md": "sha256:989d96f9cea043d230baf0150c4cccb7a2fc009bf2595d06bdf2c2e29d62652e"
   },
   "skill": "paramour",
-  "version": "0.11.1"
+  "version": "1.0.0-rc.4"
 }

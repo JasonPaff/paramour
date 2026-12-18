@@ -106,6 +106,15 @@ export default async function ProductPage(props: RouteProps) {
 }
 ```
 
+If `next.config` has `cacheComponents: true` (the default in new `create-next-app` projects), also add `app/product/[id]/loading.tsx`. It wraps the page in `<Suspense>`; without that, `next build` fails because the page reads the URL:
+
+```tsx
+// app/product/[id]/loading.tsx
+export default function Loading() {
+  return <p>Loading…</p>;
+}
+```
+
 Build links to it from anywhere:
 
 ```ts
@@ -136,4 +145,5 @@ Commit `paramour-env.d.ts` with the route change. The artifact is a pure `.d.ts`
 - `paramour check` exit 1 saying `out of date` or `is missing`, with a route diff: run `paramour generate` and commit. If it says `content differs from generator output` with no route diff, someone hand-edited the artifact — regenerate, never edit.
 - Route collision (same path served by both `app/` and `pages/`): exit 2 from the CLI and a thrown error from `withTypedRoutes` — remove one of the duplicates; Next itself cannot build that state either.
 - `no route directory` from `paramour generate`: run from the project root (the directory holding `app/`/`pages/` or `src/app/`/`src/pages/`), or set `appDir`/`pagesDir` in `paramour.config.ts`.
+- `next build` fails with `encountered uncached or runtime data during prerendering` or `encountered URL data`: `cacheComponents` is on and the route reads its URL outside `<Suspense>`. Add a `loading.tsx` next to the page, or wrap the reading component in `<Suspense>`.
 - Registered-path types not narrowing (any string accepted in `defineAppRoute`): the artifact is missing or not covered by tsconfig `include` — run `paramour doctor`.
