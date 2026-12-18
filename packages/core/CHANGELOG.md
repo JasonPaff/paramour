@@ -1,5 +1,15 @@
 # paramour
 
+## 1.0.0
+
+### Major Changes
+
+- [#65](https://github.com/JasonPaff/paramour/pull/65) [`1ff43d2`](https://github.com/JasonPaff/paramour/commit/1ff43d21a7be809fd9aadc296a7b5384049d520e) Thanks [@JasonPaff](https://github.com/JasonPaff)! - First stable release. From here on, semver applies as the [Stability & versioning page](https://paramour.dev/docs/reference/stability) describes, and breaking changes wait for 2.0. The packages now require each other at `^1.0.0`, so upgrade them together. Any other changes to this package since 0.11.3 are listed with this entry.
+
+### Patch Changes
+
+- [#88](https://github.com/JasonPaff/paramour/pull/88) [`b359ce4`](https://github.com/JasonPaff/paramour/commit/b359ce41fad493b5a944ea03624d50f3dd1b53b8) Thanks [@JasonPaff](https://github.com/JasonPaff)! - `formatCodecDescription` now quotes a default whose wire form is empty or starts or ends with whitespace. `paramour list` used to print an empty-string default as `(default: )` and now prints `(default: "")`. The devtools panel shows `=""`.
+
 ## 1.0.0-rc.4
 
 ### Patch Changes
