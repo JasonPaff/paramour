@@ -1,5 +1,13 @@
 # example-pages-router
 
+## 0.0.19-rc.4
+
+### Patch Changes
+
+- Updated dependencies [[`b359ce4`](https://github.com/JasonPaff/paramour/commit/b359ce41fad493b5a944ea03624d50f3dd1b53b8)]:
+  - paramour@1.0.0-rc.4
+  - @paramour-js/next@1.0.0-rc.4
+
 ## 0.0.19-rc.3
 
 ### Patch Changes

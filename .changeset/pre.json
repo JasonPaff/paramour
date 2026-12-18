@@ -22,6 +22,7 @@
     "list-skip-test-files",
     "list-tsconfig-paths",
     "no-raw-hrefs-api",
-    "one-point-oh-rc"
+    "one-point-oh-rc",
+    "visible-empty-defaults"
   ]
 }
