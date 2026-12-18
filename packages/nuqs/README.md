@@ -90,4 +90,4 @@ These fail to compile at the `nuqsParser`/`nuqsParsers` call (and throw a `Param
 
 ## Versioning
 
-`paramour` is a regular dependency pinned to the same-minor via the workspace — the adapter reads codec runtime internals, so the pair moves together. `nuqs` is a peer dependency at `^2.9.0`: the adapter leans on v2 semantics (clearOnDefault default-on, `createParser` equality support) and 2.9's `createMultiParser` for repeated-key arrays.
+`paramour` is a peer dependency. The adapter reads codec runtime internals, so upgrade the two together: every release gives all paramour packages the same version. `nuqs` is a peer dependency at `^2.9.0`: the adapter leans on v2 semantics (clearOnDefault default-on, `createParser` equality support) and 2.9's `createMultiParser` for repeated-key arrays.
