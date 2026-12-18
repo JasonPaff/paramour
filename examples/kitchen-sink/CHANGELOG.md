@@ -1,5 +1,15 @@
 # example-kitchen-sink
 
+## 0.0.19
+
+### Patch Changes
+
+- Updated dependencies [[`6b14325`](https://github.com/JasonPaff/paramour/commit/6b143254a85d27d56002dce1d39946e63a15b30d), [`6b8985b`](https://github.com/JasonPaff/paramour/commit/6b8985b26f0f146b1633010ba140b1c2643ef9b4), [`34d0054`](https://github.com/JasonPaff/paramour/commit/34d0054ba506969ac641726a971de6cbbffa15a9), [`96bb9a0`](https://github.com/JasonPaff/paramour/commit/96bb9a056d90881d62986367d19690d91598447f), [`2e4a142`](https://github.com/JasonPaff/paramour/commit/2e4a142920fc38b5928011deb319d550307f6db1), [`5c25ee5`](https://github.com/JasonPaff/paramour/commit/5c25ee567a64012c07cab9b2a6766a72105f1dc3), [`9d26444`](https://github.com/JasonPaff/paramour/commit/9d2644487d6de5c4e6238524f71e7b604e504bbd), [`1ff43d2`](https://github.com/JasonPaff/paramour/commit/1ff43d21a7be809fd9aadc296a7b5384049d520e), [`b359ce4`](https://github.com/JasonPaff/paramour/commit/b359ce41fad493b5a944ea03624d50f3dd1b53b8)]:
+  - @paramour-js/next@1.0.0
+  - @paramour-js/devtools-panel@1.0.0
+  - paramour@1.0.0
+  - @paramour-js/nuqs@1.0.0
+
 ## 0.0.19-rc.4
 
 ### Patch Changes

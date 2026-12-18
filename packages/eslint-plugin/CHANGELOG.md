@@ -1,5 +1,15 @@
 # @paramour-js/eslint-plugin
 
+## 1.0.0
+
+### Major Changes
+
+- [#65](https://github.com/JasonPaff/paramour/pull/65) [`1ff43d2`](https://github.com/JasonPaff/paramour/commit/1ff43d21a7be809fd9aadc296a7b5384049d520e) Thanks [@JasonPaff](https://github.com/JasonPaff)! - First stable release. From here on, semver applies as the [Stability & versioning page](https://paramour.dev/docs/reference/stability) describes, and breaking changes wait for 2.0. The packages now require each other at `^1.0.0`, so upgrade them together. Any other changes to this package since 0.11.3 are listed with this entry.
+
+### Patch Changes
+
+- [#73](https://github.com/JasonPaff/paramour/pull/73) [`3b9d326`](https://github.com/JasonPaff/paramour/commit/3b9d326d0545420a467fe185c3d5f5cae01ef97e) Thanks [@JasonPaff](https://github.com/JasonPaff)! - `no-raw-hrefs` no longer reports paths under `/api` (`/api`, `/api/auth/signin`, `/api?x=1`, but not `/apiary`). They point at route handlers, which `href()` cannot build because the route registry lists only pages, so the warning had no fix. The exemption needs no configuration and applies in addition to `ignorePaths`.
+
 ## 1.0.0-rc.4
 
 ## 1.0.0-rc.3

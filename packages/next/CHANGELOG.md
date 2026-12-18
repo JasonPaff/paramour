@@ -1,5 +1,25 @@
 # @paramour-js/next
 
+## 1.0.0
+
+### Major Changes
+
+- [#65](https://github.com/JasonPaff/paramour/pull/65) [`1ff43d2`](https://github.com/JasonPaff/paramour/commit/1ff43d21a7be809fd9aadc296a7b5384049d520e) Thanks [@JasonPaff](https://github.com/JasonPaff)! - First stable release. From here on, semver applies as the [Stability & versioning page](https://paramour.dev/docs/reference/stability) describes, and breaking changes wait for 2.0. The packages now require each other at `^1.0.0`, so upgrade them together. Any other changes to this package since 0.11.3 are listed with this entry.
+
+### Patch Changes
+
+- [#92](https://github.com/JasonPaff/paramour/pull/92) [`6b14325`](https://github.com/JasonPaff/paramour/commit/6b143254a85d27d56002dce1d39946e63a15b30d) Thanks [@JasonPaff](https://github.com/JasonPaff)! - The bundled agent skill explains how to read params and search params with Next's Cache Components on, which is the default in new `create-next-app` projects. A page that reads its URL needs a `loading.tsx` or its own `<Suspense>`, or `next build` fails. Run `npx paramour skills` to update an installed copy.
+
+- [#84](https://github.com/JasonPaff/paramour/pull/84) [`6b8985b`](https://github.com/JasonPaff/paramour/commit/6b8985b26f0f146b1633010ba140b1c2643ef9b4) Thanks [@JasonPaff](https://github.com/JasonPaff)! - `withTypedRoutes` no longer generates routes or starts the dev watcher in Next's telemetry flush, the process `next dev` starts when it stops. The flush loads `next.config` in the dev phase only to read `distDir`. paramour used to regenerate `paramour-env.d.ts` there and take the watcher lock. A `next dev` started while the flush was still running logged `paramour: watcher already running (pid N); taking over when it exits`.
+
+- [#81](https://github.com/JasonPaff/paramour/pull/81) [`34d0054`](https://github.com/JasonPaff/paramour/commit/34d0054ba506969ac641726a971de6cbbffa15a9) Thanks [@JasonPaff](https://github.com/JasonPaff)! - The `withTypedRoutes` dev watcher no longer keeps a process alive. Next also loads `next.config` in short-lived processes, such as the telemetry flush it starts when `next dev` stops. That process waited for the watcher forever and kept the watcher lock, so every later `next dev` logged `paramour: watcher already running (pid N)` and did not regenerate route types when routes changed. The flush process now exits normally and releases the lock. Also, when `next dev` finds the lock held by another live process, it now takes over the watcher as soon as that process exits, instead of running without a watcher for the whole session.
+
+- [#71](https://github.com/JasonPaff/paramour/pull/71) [`2e4a142`](https://github.com/JasonPaff/paramour/commit/2e4a142920fc38b5928011deb319d550307f6db1) Thanks [@JasonPaff](https://github.com/JasonPaff)! - `paramour init` keeps the line endings of the files it edits. In a CRLF checkout (git `core.autocrlf=true`), it used to report "updated paramour section" for an unchanged `AGENTS.md`/`CLAUDE.md` section and leave the file with mixed CRLF and LF line endings. It also rewrote a CRLF `package.json` or `next.config` entirely in LF. It now recognizes its own section regardless of line endings, and writes each edit using the file's existing line ending. Wrapping `next.config` also no longer drops the file's final newline.
+
+- [#70](https://github.com/JasonPaff/paramour/pull/70) [`5c25ee5`](https://github.com/JasonPaff/paramour/commit/5c25ee567a64012c07cab9b2a6766a72105f1dc3) Thanks [@JasonPaff](https://github.com/JasonPaff)! - The automatic route-definition scan in `paramour list` and `paramour doctor` no longer loads test files (`*.test.*`, `*.spec.*`, and files under `__tests__/`). A test that mentions `defineAppRoute` used to be evaluated outside its test runner, which ran its top-level `describe`/`it` calls and any setup side effects. Explicit `routeFiles` globs are unchanged and can still name test files.
+
+- [#69](https://github.com/JasonPaff/paramour/pull/69) [`9d26444`](https://github.com/JasonPaff/paramour/commit/9d2644487d6de5c4e6238524f71e7b604e504bbd) Thanks [@JasonPaff](https://github.com/JasonPaff)! - `paramour list` and `paramour doctor` now resolve tsconfig `paths` aliases when they load route definitions, following `extends` and `baseUrl`. A definition that imports shared codecs through an alias such as `@/lib/codecs` (the `create-next-app` default) used to fail to load and show up as "filesystem only". A module that still fails to load is now reported on one line, without Node's multi-line "Require stack".
+
 ## 1.0.0-rc.4
 
 ## 1.0.0-rc.3

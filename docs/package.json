@@ -1,6 +1,6 @@
 {
   "name": "docs",
-  "version": "0.0.14-rc.4",
+  "version": "0.0.14",
   "private": true,
   "type": "module",
   "scripts": {
